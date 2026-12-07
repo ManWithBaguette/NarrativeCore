@@ -1,6 +1,6 @@
-# VNCore
+# NarrativeCore
 
-VNCore is a dialogue management and scripting library designed for visual novel development. It provides a custom dialogue scripting format, a compiler that converts scripts into JSON scene data, and a dialogue manager that handles dialogue progression, branching, player choices, and conditional logic.
+NarrativeCore is a dialogue management and scripting library designed for game development. It provides a custom dialogue scripting format, a compiler that converts scripts into JSON scene data, and a dialogue manager that handles dialogue progression, branching, player choices, and conditional logic.
 
 The library also includes a save data system that allows scripts to store, modify, and evaluate variables during runtime.
 
@@ -19,29 +19,29 @@ The library also includes a save data system that allows scripts to store, modif
 
 | Package | Platform | Distribution |
 |:-------:|:--------:|:------------:|
-| VNCore  | Standard C# Projects | NuGet |
-| VNCore.Godot | Godot (C#) | NuGet |
-| VNCore.Unity | Unity | Unity Package Manager |
+| NarrativeCore  | Standard C# Projects | NuGet |
+| NarrativeCore.Godot | Godot (C#) | NuGet |
+| NarrativeCore.Unity | Unity | Unity Package Manager |
 ---
 
 ### Standard C# Projects
-Install VNCore through NuGet:
+Install NarrativeCore through NuGet:
 ```
-dotnet add package VNCore
+dotnet add package NarrativeCore
 ```
 ### Godot
-Install VNCore.Godot through NuGet:
+Install NarrativeCore.Godot through NuGet:
 ```
-dotnet add package VNCore.Godot
+dotnet add package NarrativeCore.Godot
 ```
 ### Unity
-Install VNCore.Unity through the Unity Package Manager.
+Install NarrativeCore.Unity through the Unity Package Manager.
 
 ## Documentation
 
-- [Getting Started](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/getting-started.md)
-- [Scripting Language](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/scripting-language.md)
-- [API Reference](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/api-reference.md)
-- [Save System](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/save-system.md)
-- [Unity Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/integrations/unity.md)
-- [Godot Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/integrations/godot.md)
+- [Getting Started](https://github.com/ManWithBaguette/NarrativeCore/blob/main/docs/getting-started.md)
+- [Scripting Language](https://github.com/ManWithBaguette/NarrativeCore/blob/release/main/docs/scripting-language.md)
+- [API Reference](https://github.com/ManWithBaguette/NarrativeCore/blob/release/main/docs/api-reference.md)
+- [Save System](https://github.com/ManWithBaguette/NarrativeCore/blob/main/docs/save-system.md)
+- [Unity Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/main/docs/integrations/unity.md)
+- [Godot Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/main/docs/integrations/godot.md)
