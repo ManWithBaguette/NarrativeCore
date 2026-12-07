@@ -8,7 +8,7 @@ The save system consists of two main components:
 
 ## Overview
 The save system stores variables as key-value pairs, where both the key and value are strings.
-```
+```csharp
 SaveData save = new SaveData();
 
 save.Update("affection", "10");
@@ -19,20 +19,20 @@ Numerical values support arithmetic operations, while comparisons can be used to
 
 ## Using Save Data with DialogueManager
 DialogueManager automatically maintains a SaveData instance by default.
-```
+```csharp
 DialogueManager dialogue = new DialogueManager();
 ```
 Alternatively, an existing SaveData instance can be supplied through the constructor:
-```
+```csharp
 SaveData save = new SaveData();
 DialogueManager dialogue = new DialogueManager(save);
 ```
 An existing save instance can also be assigned or replaced using SetSaveData().
-```
+```csharp
 dialogue.SetSaveData(save);
 ```
 To replace the current save data with a new, empty instance, use:
-```
+```csharp
 dialogue.RemoveSaveData();
 ```
 ## Updating Variables Through Dialogue
@@ -94,14 +94,14 @@ If a variable does not exist in the save data, its placeholder is left unchanged
 ### Saving and Loading
 
 NarrativeCore provides SaveManager to serialize and deserialize SaveData instances using JSON.
-```
+```csharp
 SaveManager manager = new SaveManager();
 
 manager.Current.Update("affection", "15");
 manager.WriteSave();
 ```
 To load previously saved data:
-```
+```csharp
 manager.LoadSave("SaveFile.json");
 ```
 The loaded data becomes available through the Current property.
