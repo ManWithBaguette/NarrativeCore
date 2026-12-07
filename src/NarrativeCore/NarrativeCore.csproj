@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>NarrativeCore</PackageId>
-    <Version>0.0.1-alpha.1</Version>
+    <Version>0.0.1-alpha.2</Version>
     <Authors>ManWithBaguette</Authors>
     <Description>A dialogue management and scripting library designed for game development.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>

@@ -1,6 +1,6 @@
 {
   "name": "com.manwithbaguette.narrativecore",
-  "version": "0.0.1-alpha.1",
+  "version": "0.0.1-alpha.2",
   "displayName": "NarrativeCore",
   "description": "A dialogue management and scripting library for Unity game development.",
   "author": {
