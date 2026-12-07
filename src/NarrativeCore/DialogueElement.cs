@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace VNCore.Dialogue;
+namespace NarrativeCore.Scripting;
 
 public class DialogueElement
 {

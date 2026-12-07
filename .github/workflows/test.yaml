@@ -21,10 +21,10 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore tests/VNCore.Test/VNCore.Test.csproj
+        run: dotnet restore tests/NarrativeCore.Test/NarrativeCore.Test.csproj
 
       - name: Build
-        run: dotnet build tests/VNCore.Test/VNCore.Test.csproj --no-restore
+        run: dotnet build tests/NarrativeCore.Test/NarrativeCore.Test.csproj --no-restore
 
       - name: Run tests
-        run: dotnet run --project tests/VNCore.Test/VNCore.Test.csproj --no-build
+        run: dotnet run --project tests/NarrativeCore.Test/NarrativeCore.Test.csproj --no-build

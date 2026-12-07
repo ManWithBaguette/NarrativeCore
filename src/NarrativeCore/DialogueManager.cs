@@ -1,8 +1,9 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using VNCore.Dialogue;
+using NarrativeCore.Scripting;
+using NarrativeCore.Data;
 
-namespace VNCore.DialogueManager;
+namespace NarrativeCore;
 
 public enum State
 {

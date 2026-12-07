@@ -1,7 +1,8 @@
 using System.Text.Json.Serialization;
-using VNCore.Dialogue;
+using NarrativeCore.Scripting;
+using NarrativeCore.Data;
 
-namespace VNCore.Compiler;
+namespace NarrativeCore.Serialization;
 
 [JsonSourceGenerationOptions(WriteIndented = true)]
 [JsonSerializable(typeof(SaveData))]

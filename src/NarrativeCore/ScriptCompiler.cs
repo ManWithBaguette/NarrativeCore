@@ -1,7 +1,8 @@
 using System.Text.Json;
-using VNCore.Dialogue;
+using NarrativeCore.Scripting;
+using NarrativeCore.Serialization;
 
-namespace VNCore.Compiler;
+namespace NarrativeCore;
 
 enum MainState
 {  

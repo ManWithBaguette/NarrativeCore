@@ -1,7 +1,4 @@
-﻿using VNCore;
-using VNCore.Compiler;
-using VNCore.Dialogue;
-using VNCore.DialogueManager;
+﻿using NarrativeCore;
 
 int MAX_ITERATIONS = 100;
 

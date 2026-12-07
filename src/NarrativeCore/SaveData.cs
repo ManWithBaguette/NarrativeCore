@@ -1,8 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Globalization;
-using System.Text.Json;
 
-namespace VNCore;
+namespace NarrativeCore.Data;
 
 public class SaveData
 {

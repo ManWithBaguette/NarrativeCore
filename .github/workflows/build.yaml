@@ -28,10 +28,10 @@ jobs:
 
       # Standard Build
       - name: Build Standard
-        run: dotnet build ./src/VNCore/VNCore.csproj --configuration Release
+        run: dotnet build ./src/NarrativeCore/NarrativeCore.csproj --configuration Release
 
       - name: Pack Standard
-        run: dotnet pack ./src/VNCore/VNCore.csproj --configuration Release --output ./artifacts
+        run: dotnet pack ./src/NarrativeCore/NarrativeCore.csproj --configuration Release --output ./artifacts
 
       # Godot Build
       - name: Build Godot
