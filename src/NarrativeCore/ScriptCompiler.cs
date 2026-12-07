@@ -65,7 +65,10 @@ public class ScriptCompiler
 
         try
         {
-            
+            if (!filepath.EndsWith(".txt"))
+            {
+                filepath += ".txt";
+            }
             fileQueue.Enqueue(filepath);
             compiledFiles.Add(filepath);
 
