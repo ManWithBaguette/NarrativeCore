@@ -1,6 +1,6 @@
 # ScriptCompiler
 
-### Namespace: `VNCore.Compiler`
+### Namespace: `NarrativeCore.Compiler`
 
 `ScriptCompiler` converts formatted txt dialogue scripts into structured JSON scene data.
 
@@ -12,7 +12,7 @@ It also supports references to additional script files, allowing multiple files 
 ```
 public CompileResult Compile(string filepath, string outputPath); 
 ```
-Compiles a VNCore script txt and writes the resulting scene data to a JSON file.
+Compiles a NarrativeCore script txt and writes the resulting scene data to a JSON file.
 
 | Parameter | Description |
 |---|---|

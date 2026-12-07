@@ -1,6 +1,6 @@
 # SaveData
 
-`SaveData` is responsible for storing and manipulating runtime variables used by VNCore.
+`SaveData` is responsible for storing and manipulating runtime variables used by NarrativeCore.
 
 Variables are stored in a dictionary using string keys and string values. The class supports direct assignment, arithmetic operations, and conditional comparisons.
 

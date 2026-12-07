@@ -1,6 +1,6 @@
 # SaveManager
 
-`SaveManager` handles the persistence of VNCore save data by serializing and deserializing `SaveData` instances using JSON.
+`SaveManager` handles the persistence of NarrativeCore save data by serializing and deserializing `SaveData` instances using JSON.
 
 It provides a centralized way to access the current save data and write or load it from a save file.
 

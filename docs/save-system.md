@@ -1,5 +1,5 @@
 # Save System
-VNCore includes a save data system that allows developers to store, modify, and evaluate variables during dialogue execution. 
+NarrativeCore includes a save data system that allows developers to store, modify, and evaluate variables during dialogue execution. 
 These variables can be used to track player decisions, character relationships, story progression, and other runtime information.
 
 The save system consists of two main components:
@@ -93,7 +93,7 @@ If a variable does not exist in the save data, its placeholder is left unchanged
 
 ### Saving and Loading
 
-VNCore provides SaveManager to serialize and deserialize SaveData instances using JSON.
+NarrativeCore provides SaveManager to serialize and deserialize SaveData instances using JSON.
 ```
 SaveManager manager = new SaveManager();
 
