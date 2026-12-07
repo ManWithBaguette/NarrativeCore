@@ -24,22 +24,30 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '8.0.x'
 
       # Standard Build
-      - name: Build Standard
+      - name: Build NarrativeCore
         run: dotnet build ./src/NarrativeCore/NarrativeCore.csproj --configuration Release
 
-      - name: Pack Standard
-        run: dotnet pack ./src/NarrativeCore/NarrativeCore.csproj --configuration Release --output ./artifacts
+      - name: Pack NarrativeCore
+        run: dotnet pack ./src/NarrativeCore/NarrativeCore.csproj --configuration Release --no-build --output ./artifacts
 
-      # Godot Build
-      - name: Build Godot
-        run: dotnet build ./src/Godot/Godot.csproj --configuration Release
+      # Godot Integration
+      #- name: Build Godot
+      #  run: dotnet build ./src/Godot/Godot.csproj --configuration Release
 
-      - name: Pack Godot
-        run: dotnet pack ./src/Godot/Godot.csproj --configuration Release --output ./artifacts
+      #- name: Pack Godot
+      #  run: dotnet pack ./src/Godot/Godot.csproj --configuration Release --no-build --output ./artifacts
 
+      # Unity Integration
+      #- name: Build Unity
+      #  run: dotnet build ./src/Unity/Unity.csproj --configuration Release
+
+      #- name: Pack Unity
+      #  run: dotnet pack ./src/Unity/Unity.csproj --configuration Release --no-build --output ./artifacts
+
+      # Publish packages
       - name: NuGet login
         uses: NuGet/login@v1
         id: login
