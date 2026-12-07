@@ -1,4 +1,4 @@
-## Usage
+# Usage
 
 NarrativeCore is intended to be used as a library within other C# projects. The primary way to use NarrativeCore is by importing its compiled DLL into your project and interacting with its public API.
 

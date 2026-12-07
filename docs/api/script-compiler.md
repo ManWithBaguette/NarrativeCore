@@ -9,7 +9,7 @@ The compiler processes script files line by line, interpreting indentation and k
 It also supports references to additional script files, allowing multiple files to be compiled into separate dialogue branches within the same output scene JSON.
 
 ## Public API:
-```
+```csharp
 public CompileResult Compile(string filepath, string outputPath); 
 ```
 Compiles a NarrativeCore script txt and writes the resulting scene data to a JSON file.
@@ -23,7 +23,7 @@ The .txt and .json extension is automatically appended to the output path if not
 Returns a CompileResult.
 ### CompileResult
 Represents the outcome of a compilation operation.
-```
+```csharp
 public record CompileResult(
   bool Success,
   string? ErrorMessage = null,
@@ -37,7 +37,7 @@ public record CompileResult(
 | Error | CompileError? | Compilation error category |
 
 Usage Example:
-```
+```csharp
 ScriptCompiler compiler = new ScriptCompiler();
 
 ScriptCompiler.CompileResult result =

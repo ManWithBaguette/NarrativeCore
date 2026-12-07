@@ -10,7 +10,7 @@ It also handles conditional dialogue and choices through SaveData, processes var
 The manager provides events that allow other systems, such as the game's UI, to respond to scene loading, dialogue changes, choice updates, and dialogue completion.
 
 ## Public API:
-```
+```csharp
 public DialogueManager();
 public DialogueManager(SaveData saveData);
 
@@ -53,7 +53,7 @@ public void RemoveSaveData();
 
 ### State
 Represents the current execution state of the DialogueManager.
-```
+```csharp
 public enum State
 {
     Unloaded,
@@ -83,7 +83,7 @@ The DialogueManager exposes events that allow external systems to respond to cha
 
 ## DialogueResult
 Represents the outcome of a DialogueManager operation.
-```
+```csharp
 public record DialogueResult(
     bool Success,
     string? ErrorMessage = null,
@@ -102,7 +102,7 @@ public record DialogueResult(
 
 ### DialogueError
 Represents the different error categories that can occur during dialogue execution.
-```
+```csharp
 public enum DialogueError
 {
     None,
@@ -129,7 +129,7 @@ public enum DialogueError
 | InvalidChoice | The specified choice is not currently available. |
 
 ## Usage Example:
-```
+```csharp
 DialogueManager manager = new DialogueManager();
 
 DialogueManager.DialogueResult result =

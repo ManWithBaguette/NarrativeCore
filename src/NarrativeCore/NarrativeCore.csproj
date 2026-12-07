@@ -5,10 +5,22 @@
     <LangVersion>12.0</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
+    <PackageId>NarrativeCore</PackageId>
+    <Version>0.0.1-alpha.1</Version>
+    <Authors>ManWithBaguette</Authors>
+    <Description>A dialogue management and scripting library designed for game development.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ManWithBaguette/NarrativeCore</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <None Include="../../README.md"
+        Pack="true"
+        PackagePath="\" />
   </ItemGroup>
 
 </Project>

@@ -320,7 +320,7 @@ Bob: Perhaps we should start over.
 ```
 ## Compilation
 Scripts are compiled using ScriptCompiler.
-```
+```csharp
 ScriptCompiler compiler = new ScriptCompiler();
 
 CompileResult result = compiler.Compile(

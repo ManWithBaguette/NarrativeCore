@@ -65,7 +65,10 @@ public class ScriptCompiler
 
         try
         {
-            
+            if (!filepath.EndsWith(".txt"))
+            {
+                filepath += ".txt";
+            }
             fileQueue.Enqueue(filepath);
             compiledFiles.Add(filepath);
 
@@ -385,8 +388,8 @@ public class ScriptCompiler
     private class ScriptCompileException : Exception
     {
         public CompileError Error { get; }
-        private string currentFile = "";
-        private int currentLine;
+        // private string currentFile = "";
+        // private int currentLine;
         public ScriptCompileException(CompileError error, string message) : base(message)
         {
             Error = error;

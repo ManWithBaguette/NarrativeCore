@@ -14,8 +14,8 @@ public class SaveManager
 
     public void LoadSave(string path)
     {
-        string json = File.ReadAllText($"SaveFile.json");
-        Current = JsonSerializer.Deserialize<SaveData>(json);
+        string json = File.ReadAllText(path);
+        Current = JsonSerializer.Deserialize(json, JsonContext.Default.SaveData) ?? throw new JsonException("Failed to deserialize save data.");
     }
 
 }
