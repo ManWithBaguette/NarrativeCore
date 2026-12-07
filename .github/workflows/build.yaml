@@ -37,13 +37,20 @@ jobs:
       - name: Prepare Unity Package
         shell: bash
         run: |
-          PACKAGE="unity/com.manwithbaguette.narrativecore"
+          set -euo pipefail
+
+          PACKAGE="src/Unity/com.manwithbaguette.narrativecore"
           NUGET="$HOME/.nuget/packages"
 
           mkdir -p "$PACKAGE/Runtime"
 
+          # Remove previously generated DLLs
+          find "$PACKAGE/Runtime" -maxdepth 1 -name "*.dll" -delete
+
+          # Copy NarrativeCore
           cp src/NarrativeCore/bin/Release/netstandard2.1/NarrativeCore.dll "$PACKAGE/Runtime/"
 
+          # Copy dependencies
           cp "$NUGET/system.text.json/8.0.5/lib/netstandard2.0/System.Text.Json.dll" "$PACKAGE/Runtime/"
           cp "$NUGET/system.text.encodings.web/8.0.0/lib/netstandard2.0/System.Text.Encodings.Web.dll" "$PACKAGE/Runtime/"
           cp "$NUGET/microsoft.bcl.asyncinterfaces/8.0.0/lib/netstandard2.0/Microsoft.Bcl.AsyncInterfaces.dll" "$PACKAGE/Runtime/"
@@ -51,14 +58,16 @@ jobs:
       
       - name: Archive Unity Package
         run: |
-          cd unity
-          zip -r ../NarrativeCore.Unity.zip com.manwithbaguette.narrativecore
+          set -euo pipefail
+          mkdir -p artifacts
+          cd src/Unity
+          zip -r ../../artifacts/NarrativeCore.Unity.zip com.manwithbaguette.narrativecore
 
       - name: Upload Unity Package
-        uses: actions/upload-artifact@6
+        uses: actions/upload-artifact@v6
         with:
           name: NarrativeCore.Unity
-          path: NarrativeCore.Unity.zip
+          path: artifacts/NarrativeCore.Unity.zip
           if-no-files-found: error
 
       # Publish NuGet
