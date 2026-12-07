@@ -39,9 +39,9 @@ Install VNCore.Unity through the Unity Package Manager.
 
 ## Documentation
 
-- [Getting Started](docs/getting-started.md)
-- [Scripting Language](docs/scripting-language.md)
-- [API Reference](docs/api-reference.md)
-- [Save System](docs/save-system.md)
-- [Unity Integration](docs/integrations/unity.md)
-- [Godot Integration](docs/integrations/godot.md)
+- [Getting Started](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/getting-started.md)
+- [Scripting Language](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/scripting-language.md)
+- [API Reference](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/api-reference.md)
+- [Save System](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/save-system.md)
+- [Unity Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/integrations/unity.md)
+- [Godot Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/initial-build/docs/integrations/godot.md)
