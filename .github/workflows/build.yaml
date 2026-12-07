@@ -1,4 +1,4 @@
-name: Build and Publish NuGet
+name: Build and Publish Packages
 
 on:
   push:
@@ -33,21 +33,35 @@ jobs:
       - name: Pack NarrativeCore
         run: dotnet pack ./src/NarrativeCore/NarrativeCore.csproj --configuration Release --no-build --output ./artifacts
 
-      # Godot Integration
-      #- name: Build Godot
-      #  run: dotnet build ./src/Godot/Godot.csproj --configuration Release
+      # Unity Package
+      - name: Prepare Unity Package
+        shell: bash
+        run: |
+          PACKAGE="unity/com.manwithbaguette.narrativecore"
+          NUGET="$HOME/.nuget/packages"
 
-      #- name: Pack Godot
-      #  run: dotnet pack ./src/Godot/Godot.csproj --configuration Release --no-build --output ./artifacts
+          mkdir -p "$PACKAGE/Runtime"
 
-      # Unity Integration
-      #- name: Build Unity
-      #  run: dotnet build ./src/Unity/Unity.csproj --configuration Release
+          cp src/NarrativeCore/bin/Release/netstandard2.1/NarrativeCore.dll "$PACKAGE/Runtime/"
 
-      #- name: Pack Unity
-      #  run: dotnet pack ./src/Unity/Unity.csproj --configuration Release --no-build --output ./artifacts
+          cp "$NUGET/system.text.json/8.0.5/lib/netstandard2.0/System.Text.Json.dll" "$PACKAGE/Runtime/"
+          cp "$NUGET/system.text.encodings.web/8.0.0/lib/netstandard2.0/System.Text.Encodings.Web.dll" "$PACKAGE/Runtime/"
+          cp "$NUGET/microsoft.bcl.asyncinterfaces/8.0.0/lib/netstandard2.0/Microsoft.Bcl.AsyncInterfaces.dll" "$PACKAGE/Runtime/"
+          cp "$NUGET/system.runtime.compilerservices.unsafe/6.0.0/lib/netstandard2.0/System.Runtime.CompilerServices.Unsafe.dll" "$PACKAGE/Runtime/"
+      
+      - name: Archive Unity Package
+        run: |
+          cd unity
+          zip -r ../NarrativeCore.Unity.zip com.manwithbaguette.narrativecore
 
-      # Publish packages
+      - name: Upload Unity Package
+        uses: actions/upload-artifact@6
+        with:
+          name: NarrativeCore.Unity
+          path: NarrativeCore.Unity.zip
+          if-no-files-found: error
+
+      # Publish NuGet
       - name: NuGet login
         uses: NuGet/login@v1
         id: login

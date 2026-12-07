@@ -45,3 +45,8 @@ Install NarrativeCore.Unity through the Unity Package Manager.
 - [Save System](https://github.com/ManWithBaguette/NarrativeCore/blob/main/docs/save-system.md)
 - [Unity Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/main/docs/integrations/unity.md)
 - [Godot Integration](https://github.com/ManWithBaguette/NarrativeCore/blob/release/main/docs/integrations/godot.md)
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
