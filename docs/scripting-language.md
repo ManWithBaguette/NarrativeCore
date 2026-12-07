@@ -1,6 +1,6 @@
 # Scripting Language
 
-VNCore provides a custom, human-readable scripting format for defining visual novel dialogue.
+NarrativeCore provides a custom, human-readable scripting format for defining visual novel dialogue.
 
 Scripts are written using speaker declarations, dialogue text, metadata, and choice blocks.
 
@@ -58,7 +58,7 @@ The resulting dialogue is stored as a single text string.
 
 ## Indentation
 
-VNCore uses indentation to distinguish dialogue metadata, choice blocks, and choice metadata.
+NarrativeCore uses indentation to distinguish dialogue metadata, choice blocks, and choice metadata.
 
 Each indentation level represents four spaces.
 
@@ -172,7 +172,7 @@ Alice: What do you think?
 The compiler joins the continuation text using spaces.
 
 ## Core Data
-VNCore has a collection of reserved core data flags used to define special dialogue behavior.
+NarrativeCore has a collection of reserved core data flags used to define special dialogue behavior.
 
 The compiler recognizes:
 | Flag | Description |
@@ -210,7 +210,7 @@ Preconditions use SaveData's comparison functionality.
 See [Save System](save-system.md) for supported comparison expressions.
 
 ## Branching and Switching
-VNCore supports branching through the switch core data flag.
+NarrativeCore supports branching through the switch core data flag.
 
 Switch instructions change the current dialogue position.
 
@@ -261,7 +261,7 @@ For example:
 These values represent the target branch and line index.
 
 ## Dynamic Text
-VNCore supports variable interpolation using FString-style syntax.
+NarrativeCore supports variable interpolation using FString-style syntax.
 
 Dialogue or choice text beginning with $" is treated as dynamic text.
 

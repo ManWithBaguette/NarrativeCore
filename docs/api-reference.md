@@ -1,18 +1,18 @@
 # API Reference
 
-This page provides an overview of VNCore's public API, including its core classes, enumerations, and data structures.
+This page provides an overview of NarrativeCore's public API, including its core classes, enumerations, and data structures.
 
 ---
 
-VNCore is organized around three primary responsibilities:
-- **Compilation:** Converting VNCore txt scripts into structured JSON scene data.
+NarrativeCore is organized around three primary responsibilities:
+- **Compilation:** Converting NarrativeCore txt scripts into structured JSON scene data.
 - **Dialogue Management:** Loading scene data and managing runtime dialogue progression.
 - **Save Management:** Storing, modifying, evaluating, and persisting runtime variables.
 
 ## Core Components
 | Component | Description | Documentation |
 |---|---|---|
-| ScriptCompiler | Compiles VNCore scripts into JSON scene data. | [Script Compiler](api/script-compiler.md) |
+| ScriptCompiler | Compiles NarrativeCore scripts into JSON scene data. | [Script Compiler](api/script-compiler.md) |
 | DialogueManager | Manages dialogue progression, branching, and player choices. | [Dialogue Manager](api/dialogue-manager.md) |
 | SaveData | Stores and manages runtime variables | [Save Data](api/save-data.md) |
 | SaveManager | Handles JSON serialization and deserialization of save data. | [Save Manager](api/save-manager.md) |

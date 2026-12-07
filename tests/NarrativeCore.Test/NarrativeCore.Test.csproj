@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\VNCore\VNCore.csproj" />
+    <ProjectReference Include="..\..\src\NarrativeCore\NarrativeCore.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

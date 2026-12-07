@@ -1,6 +1,6 @@
 # DialogueManager
 
-### Namespace: `VNCore.DialogueManager`
+### Namespace: `NarrativeCore.DialogueManager`
 
 `DialogueManager` manages the runtime execution of compiled visual novel dialogue scenes.
 

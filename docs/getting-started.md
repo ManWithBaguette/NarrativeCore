@@ -1,12 +1,12 @@
 ## Usage
 
-VNCore is intended to be used as a library within other C# projects. The primary way to use VNCore is by importing its compiled DLL into your project and interacting with its public API.
+NarrativeCore is intended to be used as a library within other C# projects. The primary way to use NarrativeCore is by importing its compiled DLL into your project and interacting with its public API.
 
-### Using VNCore:
+### Using NarrativeCore:
 
-1. Obtain the compiled VNCore DLL.
+1. Obtain the compiled NarrativeCore DLL.
 2. Add its reference to your C# project.
-3. Import the required VNCore namespaces.
+3. Import the required NarrativeCore namespaces.
 4. Create a dialogue script .txt following the scripting language guidelines.
 5. Create a ScriptCompiler object and compile the dialogue script txt into a scene JSON.
 6. Create a DialogueManager object and load in the scene JSON.
@@ -22,6 +22,6 @@ VNCore is intended to be used as a library within other C# projects. The primary
 
 Cloning this repository is only necessary if you intend to:
 
-- Build the VNCore DLL yourself.
+- Build the NarrativeCore DLL yourself.
 - Modify or extend the library's source code.
 - Examine the internal implementation.

@@ -1,6 +1,7 @@
 using System.Text.Json;
-using VNCore.Compiler;
-namespace VNCore;
+using NarrativeCore.Data;
+using NarrativeCore.Serialization;
+namespace NarrativeCore;
 
 public class SaveManager
 {
