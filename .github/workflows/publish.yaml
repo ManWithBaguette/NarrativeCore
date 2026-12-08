@@ -1,4 +1,4 @@
-name: Build and Publish Packages
+name: Publish Packages
 
 on:
   push:
@@ -27,10 +27,16 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      # Standard Build
-      - name: Build NarrativeCore
-        run: dotnet build ./src/NarrativeCore/NarrativeCore.csproj --configuration Release
+      - name: Restore dependencies
+        run: dotnet restore NarrativeCore.slnx
 
+      - name: Build solution
+        run: dotnet build NarrativeCore.slnx --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test NarrativeCore.slnx --configuration Release --no-build
+
+      # Standard Build
       - name: Pack NarrativeCore
         run: dotnet pack ./src/NarrativeCore/NarrativeCore.csproj --configuration Release --no-build --output ./artifacts
 

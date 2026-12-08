@@ -1,14 +1,12 @@
 ﻿using NarrativeCore;
-
+namespace NarrativeCore.Tests;
+public class Program{
 int MAX_ITERATIONS = 100;
 
-var compiler = new ScriptCompiler();
-var manager = new DialogueManager();
-int exitCode = RunTests();
+public ScriptCompiler compiler = new ScriptCompiler();
+public DialogueManager manager = new DialogueManager();
 
-return exitCode;
-
-int RunTests()
+public int RunTests()
 {
     if (!Test_01())
         return 1;
@@ -274,4 +272,5 @@ bool InitializeTest(int test)
         return false;
     }
     return true;
+}
 }
