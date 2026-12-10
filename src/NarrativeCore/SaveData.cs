@@ -31,7 +31,7 @@ public class SaveData
         if (!Data.ContainsKey(key))
         {
             Data[key] = "0";
-            Console.WriteLine("entry added");
+            // Console.WriteLine("entry added");
         }
 
         // Direct assignment
@@ -51,13 +51,13 @@ public class SaveData
         // Parse operation
         if (value.Length < 2 || !"+-*/".Contains(value[0]) || !double.TryParse(value.Substring(1).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out double operand))
         {
-            Console.WriteLine("Invalid operation or value");
+            // Console.WriteLine("Invalid operation or value");
             return;
         }
 
         if (!double.TryParse(Data[key], NumberStyles.Float, CultureInfo.InvariantCulture, out double currentValue))
         {
-            Console.WriteLine("Dictionary value is not numeric");
+            // Console.WriteLine("Dictionary value is not numeric");
             return;
         }
 
