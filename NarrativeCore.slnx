@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NarrativeCore/NarrativeCore.csproj" />
+  </Folder>
+  <Project Path="NarrativeCore.Tests/NarrativeCore.Tests.csproj" />
+</Solution>

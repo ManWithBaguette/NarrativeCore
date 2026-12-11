@@ -22,6 +22,5 @@ coverage/
 .DS_Store
 Thumbs.db
 
-*.json
 artifacts
 src/Unity/com.manwithbaguette.narrativecore/Runtime/*.dll
