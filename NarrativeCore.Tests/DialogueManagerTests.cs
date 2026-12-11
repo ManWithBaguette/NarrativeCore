@@ -154,7 +154,7 @@ public class DialogueManagerTests
         DialogueManager.DialogueResult result = manager.AddScene(GetScenePath("01"));
         Assert.True(result.Success);
         Assert.Single(manager.Scenes);
-        Assert.True(manager.Scenes.ContainsKey("1"));
+        Assert.True(manager.Scenes.ContainsKey("Scene0"));
     }
 
     public static string GetScenePath(string sceneName)

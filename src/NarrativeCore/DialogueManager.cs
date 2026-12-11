@@ -77,12 +77,14 @@ public class DialogueManager
 
     public DialogueResult LoadSceneFromFile(string path)
     {
-        DialogueResult result = AddScene(path);
+        string name = GenerateSceneName();
+
+        DialogueResult result = AddScene(path, name);
 
         if (!result.Success)
             return result;
 
-        return LoadScene(sceneCount.ToString());
+        return LoadScene(name);
     }
 
     public DialogueResult LoadScene(string name)
@@ -164,17 +166,28 @@ public class DialogueManager
         {
             return validation;
         }
-        if (name != null)
+
+        if (string.IsNullOrWhiteSpace(name))
         {
-            Scenes[name] = newScene!;
+            name = GenerateSceneName();
         }
-        else
-        {
-            Scenes[(sceneCount+1).ToString()] = newScene!;
-        }
-        sceneCount ++;
+
+        Scenes[name] = newScene!;
 
         return new DialogueResult(true);
+    }
+
+    private string GenerateSceneName()
+    {
+        string name;
+
+        do
+        {
+            name = $"Scene{sceneCount++}";
+        }
+        while (Scenes.ContainsKey(name));
+
+        return name;
     }
 
     public DialogueResult SelectChoice(int num)
@@ -458,6 +471,7 @@ public class DialogueManager
 
     public void UnloadScene()
     {
+        scene = new Dictionary<int, Dictionary<int, DialogueLine>>();
         currentLine = new DialogueLine();
         LastValidLine = new DialogueLine();
         CurrentBranch = 0;
