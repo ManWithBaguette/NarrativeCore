@@ -6,7 +6,7 @@ public class DialogueManagerTests
     public void Load_ValidScene_ReturnsSuccessfulResult()
     {
         DialogueManager manager = new();
-        DialogueManager.DialogueResult result = manager.LoadScene(GetScenePath("01"));
+        DialogueManager.DialogueResult result = manager.LoadSceneFromFile(GetScenePath("01"));
 
         Assert.True(result.Success, result.ErrorMessage);
         Assert.Equal(State.Dialogue, manager.DialogueState);
@@ -18,7 +18,7 @@ public class DialogueManagerTests
     public void Load_MissingScene_ReturnsFileNotFound()
     {
         DialogueManager manager = new();
-        DialogueManager.DialogueResult result = manager.LoadScene(GetScenePath("DoesNotExist"));
+        DialogueManager.DialogueResult result = manager.LoadSceneFromFile(GetScenePath("DoesNotExist"));
 
         Assert.False(result.Success);
         Assert.Equal(DialogueError.FileNotFound, result.Error);
@@ -33,7 +33,7 @@ public class DialogueManagerTests
         try
         {
             DialogueManager manager = new();
-            DialogueManager.DialogueResult result = manager.LoadScene(path);
+            DialogueManager.DialogueResult result = manager.LoadSceneFromFile(path);
 
             Assert.False(result.Success);
             Assert.Equal(DialogueError.InvalidJson, result.Error);
@@ -48,7 +48,7 @@ public class DialogueManagerTests
     public void Advance_ValidScene_ProgressesThroughDialogueAndEnds()
     {
         DialogueManager manager = new();
-        Assert.True(manager.LoadScene(GetScenePath("01")).Success);
+        Assert.True(manager.LoadSceneFromFile(GetScenePath("01")).Success);
 
         DialogueManager.DialogueResult secondLine = manager.Advance();
         Assert.True(secondLine.Success, secondLine.ErrorMessage);
@@ -74,7 +74,7 @@ public class DialogueManagerTests
     {
         DialogueManager manager = new();
 
-        DialogueManager.DialogueResult loadResult = manager.LoadScene(GetScenePath("02"));
+        DialogueManager.DialogueResult loadResult = manager.LoadSceneFromFile(GetScenePath("02"));
         Assert.True(loadResult.Success, loadResult.ErrorMessage);
         Assert.Equal("The old library is unusually quiet.", manager.CurrentLine.Text);
         Assert.Equal("true", manager.saveData!.Data["has_key"]);
@@ -93,7 +93,7 @@ public class DialogueManagerTests
     public void SelectChoice_OutsideChoiceState_ReturnsIllegalState()
     {
         DialogueManager manager = new();
-        Assert.True(manager.LoadScene(GetScenePath("01")).Success);
+        Assert.True(manager.LoadSceneFromFile(GetScenePath("01")).Success);
 
         DialogueManager.DialogueResult result = manager.SelectChoice(1);
 
@@ -105,7 +105,7 @@ public class DialogueManagerTests
     public void SelectChoice_ValidChoice_StoresSelectionAndAdvances()
     {
         DialogueManager manager = new();
-        Assert.True(manager.LoadScene(GetScenePath("03")).Success);
+        Assert.True(manager.LoadSceneFromFile(GetScenePath("03")).Success);
         Assert.Equal(State.Choice, manager.DialogueState);
         Assert.Equal(3, manager.Choices.Count);
 
@@ -126,7 +126,7 @@ public class DialogueManagerTests
     public void SelectChoice_UnavailableChoice_ReturnsInvalidChoice()
     {
         DialogueManager manager = new();
-        Assert.True(manager.LoadScene(GetScenePath("03")).Success);
+        Assert.True(manager.LoadSceneFromFile(GetScenePath("03")).Success);
 
         DialogueManager.DialogueResult result = manager.SelectChoice(99);
 
@@ -138,7 +138,7 @@ public class DialogueManagerTests
     public void Advance_ChoiceWithoutSelection_ReturnsIllegalState()
     {
         DialogueManager manager = new();
-        Assert.True(manager.LoadScene(GetScenePath("03")).Success);
+        Assert.True(manager.LoadSceneFromFile(GetScenePath("03")).Success);
 
         DialogueManager.DialogueResult result = manager.Advance();
 

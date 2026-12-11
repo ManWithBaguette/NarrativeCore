@@ -75,57 +75,25 @@ public class DialogueManager
         this.saveData = saveData;
     }
 
-    public DialogueResult LoadScene(string path)
+    public DialogueResult LoadSceneFromFile(string path)
     {
+        DialogueResult result = AddScene(path);
+
+        if (!result.Success)
+            return result;
+
+        return LoadScene(sceneCount.ToString());
+    }
+
+    public DialogueResult LoadScene(string name)
+    {
+        if (!Scenes.TryGetValue(name, out var newScene))
+        {
+            return new DialogueResult(false, $"Scene '{name}' has not been registered", DialogueError.FileNotFound);
+        }
+
         UnloadScene();
-
-        if (string.IsNullOrWhiteSpace(path))
-        {
-            return new DialogueResult(false, "Scene path is empty", DialogueError.FileNotFound);
-        }
-
-        Dictionary<int, Dictionary<int, DialogueLine>>? loadedScene;
-
-        try
-        {
-            if (!path.ToLower().EndsWith(".json"))
-            {
-                path = path += ".json";
-            }
-            string jsonContent = File.ReadAllText(path);
-            loadedScene = JsonSerializer.Deserialize<Dictionary<int, Dictionary<int, DialogueLine>>>(jsonContent);
-
-
-        }
-        catch (FileNotFoundException ex)
-        {
-            return new DialogueResult(false, $"File not found: {ex.Message}", DialogueError.FileNotFound);
-        }
-        catch (DirectoryNotFoundException ex)
-        {
-            return new DialogueResult(false, $"Directory not found: {ex.Message}", DialogueError.FileNotFound);
-        }
-        catch (IOException ex)
-        {
-            return new DialogueResult(false, $"File error: {ex.Message}", DialogueError.FileReadError);
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            return new DialogueResult(false, $"Access error: {ex.Message}", DialogueError.FileAccessDenied);
-        }
-        catch (JsonException ex)
-        {
-            return new DialogueResult(false, $"Invalid JSON: {ex.Message}", DialogueError.InvalidJson);
-        }
-
-        DialogueResult validation =  ValidateScene(loadedScene);
-        if (!validation.Success)
-        {
-            return validation;
-        }
-
-        scene = loadedScene!;
-
+        scene = newScene;
 
         try
         {
@@ -165,7 +133,7 @@ public class DialogueManager
         {
             if (!path.ToLower().EndsWith(".json"))
             {
-                path = path += ".json";
+                path += ".json";
             }
             string jsonContent = File.ReadAllText(path);
             newScene = JsonSerializer.Deserialize<Dictionary<int, Dictionary<int, DialogueLine>>>(jsonContent);
@@ -203,7 +171,6 @@ public class DialogueManager
         else
         {
             Scenes[(sceneCount+1).ToString()] = newScene!;
-            Console.WriteLine($"New Scene Added to Scenes {sceneCount+1}");
         }
         sceneCount ++;
 
@@ -491,7 +458,6 @@ public class DialogueManager
 
     public void UnloadScene()
     {
-        scene.Clear();
         currentLine = new DialogueLine();
         LastValidLine = new DialogueLine();
         CurrentBranch = 0;

@@ -15,7 +15,7 @@ public class ScriptTraversalTests
     [InlineData("07")]
     public void ExecuteScene_EachFixtureCanReachEnd(string sceneName)
     {
-        DialogueManager manager = LoadScene(sceneName);
+        DialogueManager manager = LoadSceneFromFile(sceneName);
 
         AdvanceToEnd(manager);
 
@@ -31,7 +31,7 @@ public class ScriptTraversalTests
     public void ExecuteScene_EachChoiceCanBeSelectedAndReachEnd(
         string sceneName, int choiceNumber)
     {
-        DialogueManager manager = LoadScene(sceneName);
+        DialogueManager manager = LoadSceneFromFile(sceneName);
 
         Assert.Equal(State.Choice, manager.DialogueState);
         Assert.Contains(choiceNumber, manager.Choices.Keys);
@@ -47,7 +47,7 @@ public class ScriptTraversalTests
         Assert.Equal(State.End, manager.DialogueState);
     }
 
-    private static DialogueManager LoadScene(string sceneName)
+    private static DialogueManager LoadSceneFromFile(string sceneName)
     {
         string scenePath = Path.Combine(
             AppContext.BaseDirectory,
@@ -57,7 +57,7 @@ public class ScriptTraversalTests
 
         DialogueManager manager = new();
         DialogueManager.DialogueResult result =
-            manager.LoadScene(scenePath);
+            manager.LoadSceneFromFile(scenePath);
 
         Assert.True(result.Success, result.ErrorMessage);
         return manager;
