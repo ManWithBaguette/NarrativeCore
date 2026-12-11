@@ -33,6 +33,8 @@ public class DialogueManager
 {
     public SaveData? saveData;
     private Dictionary<int, Dictionary<int, DialogueLine>> scene = new();
+    private Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> scenes = new();
+    private int sceneCount = 0;
     private DialogueLine currentLine = new();
     public DialogueLine CurrentLine => currentLine;
     private DialogueLine LastValidLine = new DialogueLine();
@@ -139,6 +141,19 @@ public class DialogueManager
             UnloadScene();
             return HandleException(ex);
         }
+    }
+    
+    public DialogueResult AddScene(Dictionary<string, string> sceneDict)
+    {
+        foreach (var scene in sceneDict)
+        {
+        }
+        return new DialogueResult(true);
+    }
+
+    private DialogueResult AddScene(string path, string name)
+    {
+        return new DialogueResult(true);
     }
 
     public DialogueResult SelectChoice(int num)
