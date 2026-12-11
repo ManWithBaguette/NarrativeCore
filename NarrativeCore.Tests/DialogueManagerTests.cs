@@ -146,6 +146,17 @@ public class DialogueManagerTests
         Assert.Equal(DialogueError.IllegalState, result.Error);
     }
 
+    [Fact]
+    public void AddScene_ValidScene_ReturnsSuccess()
+    {
+        DialogueManager manager = new();
+
+        DialogueManager.DialogueResult result = manager.AddScene(GetScenePath("01"));
+        Assert.True(result.Success);
+        Assert.Single(manager.Scenes);
+        Assert.True(manager.Scenes.ContainsKey("1"));
+    }
+
     public static string GetScenePath(string sceneName)
     {
         return Path.Combine(AppContext.BaseDirectory, "Fixtures", "Scenes", sceneName);

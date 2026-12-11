@@ -33,7 +33,7 @@ public class DialogueManager
 {
     public SaveData? saveData;
     private Dictionary<int, Dictionary<int, DialogueLine>> scene = new();
-    private Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> scenes = new();
+    public Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> Scenes { get; private set; } = new();
     private int sceneCount = 0;
     private DialogueLine currentLine = new();
     public DialogueLine CurrentLine => currentLine;
@@ -147,12 +147,66 @@ public class DialogueManager
     {
         foreach (var scene in sceneDict)
         {
+            DialogueResult result = AddScene(scene.Value, scene.Key);
+            if (!result.Success)
+                return result;
         }
         return new DialogueResult(true);
     }
 
-    private DialogueResult AddScene(string path, string name)
+    public DialogueResult AddScene(string path, string? name = null)
     {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return new DialogueResult(false, "Scene path is empty", DialogueError.FileNotFound);
+        }
+        Dictionary<int, Dictionary<int, DialogueLine>>? newScene;
+        try
+        {
+            if (!path.ToLower().EndsWith(".json"))
+            {
+                path = path += ".json";
+            }
+            string jsonContent = File.ReadAllText(path);
+            newScene = JsonSerializer.Deserialize<Dictionary<int, Dictionary<int, DialogueLine>>>(jsonContent);
+        }
+        catch (FileNotFoundException ex)
+        {
+            return new DialogueResult(false, $"File not found: {ex.Message}", DialogueError.FileNotFound);
+        }
+        catch (DirectoryNotFoundException ex)
+        {
+            return new DialogueResult(false, $"Directory not found: {ex.Message}", DialogueError.FileNotFound);
+        }
+        catch (IOException ex)
+        {
+            return new DialogueResult(false, $"File error: {ex.Message}", DialogueError.FileReadError);
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return new DialogueResult(false, $"Access error: {ex.Message}", DialogueError.FileAccessDenied);
+        }
+        catch (JsonException ex)
+        {
+            return new DialogueResult(false, $"Invalid JSON: {ex.Message}", DialogueError.InvalidJson);
+        }
+
+        DialogueResult validation =  ValidateScene(newScene);
+        if (!validation.Success)
+        {
+            return validation;
+        }
+        if (name != null)
+        {
+            Scenes[name] = newScene!;
+        }
+        else
+        {
+            Scenes[(sceneCount+1).ToString()] = newScene!;
+            Console.WriteLine($"New Scene Added to Scenes {sceneCount+1}");
+        }
+        sceneCount ++;
+
         return new DialogueResult(true);
     }
 
