@@ -33,6 +33,9 @@ public class DialogueManager
 {
     public SaveData? saveData;
     private Dictionary<int, Dictionary<int, DialogueLine>> scene = new();
+    private Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> scenes = new();
+    public IReadOnlyDictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> Scenes => scenes;
+    private int sceneCount = 0;
     private DialogueLine currentLine = new();
     public DialogueLine CurrentLine => currentLine;
     private DialogueLine LastValidLine = new DialogueLine();
@@ -73,27 +76,70 @@ public class DialogueManager
         this.saveData = saveData;
     }
 
-    public DialogueResult LoadScene(string path)
+    public DialogueResult LoadSceneFromFile(string path)
     {
-        UnloadScene();
+        string name = GenerateSceneName();
 
+        DialogueResult result = AddScene(path, name);
+
+        if (!result.Success)
+            return result;
+
+        return LoadScene(name);
+    }
+
+    public DialogueResult LoadScene(string name)
+    {
+        if (!scenes.TryGetValue(name, out var newScene))
+        {
+            return new DialogueResult(false, $"Scene '{name}' has not been registered", DialogueError.FileNotFound);
+        }
+
+        UnloadScene();
+        scene = newScene;
+
+        try
+        {
+            DialogueResult result =  UpdateLine();
+            if (result.Success)
+            {
+                OnSceneLoaded?.Invoke();
+            }
+            return result;
+        }
+        catch (DialogueException ex)
+        {
+            UnloadScene();
+            return HandleException(ex);
+        }
+    }
+    
+    public DialogueResult AddScene(Dictionary<string, string> sceneDict)
+    {
+        foreach (var scene in sceneDict)
+        {
+            DialogueResult result = AddScene(scene.Value, scene.Key);
+            if (!result.Success)
+                return result;
+        }
+        return new DialogueResult(true);
+    }
+
+    public DialogueResult AddScene(string path, string? name = null)
+    {
         if (string.IsNullOrWhiteSpace(path))
         {
             return new DialogueResult(false, "Scene path is empty", DialogueError.FileNotFound);
         }
-
-        Dictionary<int, Dictionary<int, DialogueLine>>? loadedScene;
-
+        Dictionary<int, Dictionary<int, DialogueLine>>? newScene;
         try
         {
             if (!path.ToLower().EndsWith(".json"))
             {
-                path = path += ".json";
+                path += ".json";
             }
             string jsonContent = File.ReadAllText(path);
-            loadedScene = JsonSerializer.Deserialize<Dictionary<int, Dictionary<int, DialogueLine>>>(jsonContent);
-
-
+            newScene = JsonSerializer.Deserialize<Dictionary<int, Dictionary<int, DialogueLine>>>(jsonContent);
         }
         catch (FileNotFoundException ex)
         {
@@ -116,29 +162,33 @@ public class DialogueManager
             return new DialogueResult(false, $"Invalid JSON: {ex.Message}", DialogueError.InvalidJson);
         }
 
-        DialogueResult validation =  ValidateScene(loadedScene);
+        DialogueResult validation =  ValidateScene(newScene);
         if (!validation.Success)
         {
             return validation;
         }
 
-        scene = loadedScene!;
-
-
-        try
+        if (string.IsNullOrWhiteSpace(name))
         {
-            DialogueResult result =  UpdateLine();
-            if (result.Success)
-            {
-                OnSceneLoaded?.Invoke();
-            }
-            return result;
+            name = GenerateSceneName();
         }
-        catch (DialogueException ex)
+
+        scenes[name] = newScene!;
+
+        return new DialogueResult(true);
+    }
+
+    private string GenerateSceneName()
+    {
+        string name;
+
+        do
         {
-            UnloadScene();
-            return HandleException(ex);
+            name = $"Scene{sceneCount++}";
         }
+        while (scenes.ContainsKey(name));
+
+        return name;
     }
 
     public DialogueResult SelectChoice(int num)
@@ -422,7 +472,7 @@ public class DialogueManager
 
     public void UnloadScene()
     {
-        scene.Clear();
+        scene = new Dictionary<int, Dictionary<int, DialogueLine>>();
         currentLine = new DialogueLine();
         LastValidLine = new DialogueLine();
         CurrentBranch = 0;

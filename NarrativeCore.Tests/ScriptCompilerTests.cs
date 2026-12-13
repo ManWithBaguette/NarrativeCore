@@ -16,7 +16,7 @@ public class ScriptCompilerTests
             Assert.True(File.Exists(outputPath + ".json"));
 
             DialogueManager manager = new();
-            DialogueManager.DialogueResult loadResult = manager.LoadScene(outputPath);
+            DialogueManager.DialogueResult loadResult = manager.LoadSceneFromFile(outputPath);
             Assert.True(loadResult.Success, loadResult.ErrorMessage);
             Assert.Equal("Narrator", manager.CurrentLine.Speaker);
             Assert.Equal("The room is quiet.", manager.CurrentLine.Text);
@@ -39,7 +39,7 @@ public class ScriptCompilerTests
             Assert.True(result.Success, result.ErrorMessage);
 
             DialogueManager manager = new();
-            Assert.True(manager.LoadScene(outputPath).Success);
+            Assert.True(manager.LoadSceneFromFile(outputPath).Success);
             Assert.True(manager.Advance().Success);
 
             Assert.Equal(
@@ -65,7 +65,7 @@ public class ScriptCompilerTests
             Assert.True(result.Success, result.ErrorMessage);
 
             DialogueManager manager = new();
-            DialogueManager.DialogueResult loadResult = manager.LoadScene(outputPath);
+            DialogueManager.DialogueResult loadResult = manager.LoadSceneFromFile(outputPath);
             Assert.True(loadResult.Success, loadResult.ErrorMessage);
             Assert.Equal(State.Choice, manager.DialogueState);
             Assert.Equal(3, manager.Choices.Count);
