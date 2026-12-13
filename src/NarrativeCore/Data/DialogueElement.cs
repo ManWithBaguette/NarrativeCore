@@ -5,18 +5,32 @@ namespace NarrativeCore.Scripting;
 public class DialogueElement
 {
     [JsonPropertyOrder(1)]
-    public string Text { get; set; } = "";
+    public string Text { get; private set; } = "";
+
+    private readonly Dictionary<string, string> coreData = new();
+    private readonly Dictionary<string, string> metaData = new();
+
     [JsonPropertyOrder(98)]
-    public Dictionary<string, string> CoreData { get; set; } = new();
+    public IReadOnlyDictionary<string, string> CoreData => coreData;
     [JsonPropertyOrder(99)]
-    public Dictionary<string, string> Metadata { get; set; } = new();
+    public Dictionary<string, string> MetaData => metaData;
 
     public DialogueElement() {}
 
     public DialogueElement(DialogueElement original)
     {
         Text = original.Text;
-        CoreData = new Dictionary<string, string>(original.CoreData);
-        Metadata = new Dictionary<string, string>(original.Metadata);
+        coreData = new Dictionary<string, string>(original.coreData);
+        metaData = new Dictionary<string, string>(original.metaData);
+    }
+
+    public void AddCoreData(string key, string value)
+    {
+        coreData.Add(key, value);
+    }
+    
+    public void AddMetaData(string key, string value)
+    {
+        metaData.Add(key, value);
     }
 }
