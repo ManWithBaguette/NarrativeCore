@@ -33,7 +33,8 @@ public class DialogueManager
 {
     public SaveData? saveData;
     private Dictionary<int, Dictionary<int, DialogueLine>> scene = new();
-    public Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> Scenes { get; private set; } = new();
+    private Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> scenes = new();
+    public IReadOnlyDictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> Scenes => scenes;
     private int sceneCount = 0;
     private DialogueLine currentLine = new();
     public DialogueLine CurrentLine => currentLine;
@@ -89,7 +90,7 @@ public class DialogueManager
 
     public DialogueResult LoadScene(string name)
     {
-        if (!Scenes.TryGetValue(name, out var newScene))
+        if (!scenes.TryGetValue(name, out var newScene))
         {
             return new DialogueResult(false, $"Scene '{name}' has not been registered", DialogueError.FileNotFound);
         }
@@ -172,7 +173,7 @@ public class DialogueManager
             name = GenerateSceneName();
         }
 
-        Scenes[name] = newScene!;
+        scenes[name] = newScene!;
 
         return new DialogueResult(true);
     }
@@ -185,7 +186,7 @@ public class DialogueManager
         {
             name = $"Scene{sceneCount++}";
         }
-        while (Scenes.ContainsKey(name));
+        while (scenes.ContainsKey(name));
 
         return name;
     }
