@@ -253,7 +253,7 @@ public class DialogueManager
             saveData.Update(currentLine.Metadata);
         }
 
-        if (currentLine.VNCoreData.TryGetValue("switch", out string? destination))
+        if (currentLine.CoreData.TryGetValue("switch", out string? destination))
         {
             return Switch(destination);
         }
@@ -275,7 +275,7 @@ public class DialogueManager
         {
             saveData.Update(selectedChoice.Metadata);
         }
-        if (selectedChoice.VNCoreData.TryGetValue("switch", out string? destination))
+        if (selectedChoice.CoreData.TryGetValue("switch", out string? destination))
         {
             return Switch(destination);
         }
@@ -354,7 +354,7 @@ public class DialogueManager
                 continue;
             }
 
-            if (currentLine.VNCoreData.TryGetValue("precondition", out var condition))
+            if (currentLine.CoreData.TryGetValue("precondition", out var condition))
             {
                 if (saveData == null || !saveData.Compare(condition))
                 {
@@ -389,7 +389,7 @@ public class DialogueManager
         {
             bool available = true;
 
-            if (choice.Value.VNCoreData.TryGetValue("precondition", out string? parameter))
+            if (choice.Value.CoreData.TryGetValue("precondition", out string? parameter))
             {
                 // Console.WriteLine("Precondition Detected");
                 available = saveData != null && saveData.Compare(parameter);

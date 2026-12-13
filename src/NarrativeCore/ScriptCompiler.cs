@@ -229,9 +229,9 @@ public class ScriptCompiler
                 switchTarget = $"{compiledFiles.IndexOf(lineParameter)}:0";
 
             if (blockState == BlockState.SettingMetadata)
-                scene[branchId][lineId].VNCoreData[lineFlag] = switchTarget;
+                scene[branchId][lineId].CoreData[lineFlag] = switchTarget;
             else if (blockState == BlockState.SettingChoiceData)
-                scene[branchId][lineId].Choices[choiceId].VNCoreData[lineFlag] = switchTarget;
+                scene[branchId][lineId].Choices[choiceId].CoreData[lineFlag] = switchTarget;
 
             return;
         }
@@ -240,12 +240,12 @@ public class ScriptCompiler
         {
             if (blockState == BlockState.SettingMetadata)
             {
-                scene[branchId][lineId].VNCoreData[lineFlag] = lineParameter.Trim();
+                scene[branchId][lineId].CoreData[lineFlag] = lineParameter.Trim();
                 // Console.WriteLine("LineData Set");
             }
             else if (blockState == BlockState.SettingChoiceData)
             {
-                scene[branchId][lineId].Choices[choiceId].VNCoreData[lineFlag] = lineParameter.Trim();
+                scene[branchId][lineId].Choices[choiceId].CoreData[lineFlag] = lineParameter.Trim();
                 // Console.WriteLine("ChoiceData Set");
             }
         } else

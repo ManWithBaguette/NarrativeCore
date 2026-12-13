@@ -8,10 +8,7 @@ public class Scene
     private readonly Dictionary<int, Branch> branches = new();
     public IReadOnlyDictionary<int, Branch> Branches => branches;
 
-    public Scene()
-    {
-        branches = new();
-    }
+    public Scene() {}
 
     [JsonConstructor]
     public Scene(IReadOnlyDictionary<int, Branch> branches)

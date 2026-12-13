@@ -8,10 +8,7 @@ public class Branch
     private readonly Dictionary<int, DialogueLine> lines = new();
     public IReadOnlyDictionary<int, DialogueLine> Lines => lines;
 
-    public Branch()
-    {
-        lines = new();
-    }
+    public Branch() {}
 
     [JsonConstructor]
     public Branch(IReadOnlyDictionary<int, DialogueLine> lines)
