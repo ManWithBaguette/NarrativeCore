@@ -250,7 +250,7 @@ public class DialogueManager
     {
         if (saveData != null)
         {
-            saveData.Update(currentLine.Metadata);
+            saveData.Update(currentLine.MetaData);
         }
 
         if (currentLine.CoreData.TryGetValue("switch", out string? destination))
@@ -273,7 +273,7 @@ public class DialogueManager
 
         if (saveData != null)
         {
-            saveData.Update(selectedChoice.Metadata);
+            saveData.Update(selectedChoice.MetaData);
         }
         if (selectedChoice.CoreData.TryGetValue("switch", out string? destination))
         {
@@ -349,7 +349,7 @@ public class DialogueManager
 
             if (string.IsNullOrWhiteSpace(currentLine.Speaker) && string.IsNullOrWhiteSpace(currentLine.Text))
             {
-                saveData?.Update(currentLine.Metadata);
+                saveData?.Update(currentLine.MetaData);
                 CurrentLineNum++;
                 continue;
             }
@@ -365,7 +365,7 @@ public class DialogueManager
 
             if (currentLine.Text.StartsWith("$\""))
             {
-                currentLine.Text = ReplaceFString(CurrentLine.Text);
+                currentLine.SetText(ReplaceFString(CurrentLine.Text));
             }
 
 
@@ -404,7 +404,7 @@ public class DialogueManager
 
             if (choices[choice.Key].Text.StartsWith("$\""))
             {
-                choices[choice.Key].Text = ReplaceFString(choices[choice.Key].Text);
+                choices[choice.Key].SetText(ReplaceFString(choices[choice.Key].Text));
             }
             
         }

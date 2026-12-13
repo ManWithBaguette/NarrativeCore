@@ -70,7 +70,7 @@ public class ScriptCompilerTests
             Assert.Equal(State.Choice, manager.DialogueState);
             Assert.Equal(3, manager.Choices.Count);
             Assert.Equal("Enter the forest", manager.Choices[1].Text);
-            Assert.Equal("has_map", manager.Choices[1].Metadata["extra"]);
+            Assert.Equal("has_map", manager.Choices[1].MetaData["extra"]);
         }
         finally
         {
