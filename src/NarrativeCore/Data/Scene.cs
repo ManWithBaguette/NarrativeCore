@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using NarrativeCore.Results;
 
 namespace NarrativeCore.Scripting;
@@ -7,6 +8,22 @@ public class Scene
     private readonly Dictionary<int, Branch> branches = new();
     public IReadOnlyDictionary<int, Branch> Branches => branches;
 
+    public Scene()
+    {
+        branches = new();
+    }
+
+    [JsonConstructor]
+    public Scene(IReadOnlyDictionary<int, Branch> branches)
+    {
+        this.branches = new Dictionary<int, Branch>(branches);
+    }
+
+    public OperationResult SetBranch(int id, Branch branch)
+    {
+        branches[id] = branch;
+        return OperationResult.Succeed();
+    }
     public OperationResult AddBranch(int id, Branch branch)
     {
         branches.Add(id, branch);

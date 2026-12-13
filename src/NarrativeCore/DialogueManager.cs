@@ -32,9 +32,9 @@ public enum DialogueError
 public class DialogueManager
 {
     public SaveData? saveData;
-    private Dictionary<int, Dictionary<int, DialogueLine>> scene = new();
-    private Dictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> scenes = new();
-    public IReadOnlyDictionary<string, Dictionary<int, Dictionary<int, DialogueLine>>> Scenes => scenes;
+    private Scene scene = new();
+    private Dictionary<string, Scene> scenes = new();
+    public IReadOnlyDictionary<string, Scene> Scenes => scenes;
     private int sceneCount = 0;
     private DialogueLine currentLine = new();
     public DialogueLine CurrentLine => currentLine;
@@ -131,7 +131,7 @@ public class DialogueManager
         {
             return new DialogueResult(false, "Scene path is empty", DialogueError.FileNotFound);
         }
-        Dictionary<int, Dictionary<int, DialogueLine>>? newScene;
+        Scene? newScene;
         try
         {
             if (!path.ToLower().EndsWith(".json"))
@@ -139,7 +139,7 @@ public class DialogueManager
                 path += ".json";
             }
             string jsonContent = File.ReadAllText(path);
-            newScene = JsonSerializer.Deserialize<Dictionary<int, Dictionary<int, DialogueLine>>>(jsonContent);
+            newScene = JsonSerializer.Deserialize<Scene>(jsonContent);
         }
         catch (FileNotFoundException ex)
         {
@@ -303,13 +303,12 @@ public class DialogueManager
         {
             throw new DialogueException(DialogueError.InvalidDestination, $"Invalid switch destination: {destination}", CurrentBranch, CurrentLineNum);
         }
-
-        if (!scene.TryGetValue(branch, out var branchData))
+        if (!scene.Branches.TryGetValue(branch, out var branchData))
         {
             throw new DialogueException(DialogueError.InvalidDestination, $"Branch {branch} does not exist", CurrentBranch, CurrentLineNum);
         }
 
-        if (!branchData.ContainsKey(line))
+        if (!branchData.Lines.ContainsKey(line))
         {
             throw new DialogueException(DialogueError.InvalidDestination, $"Line {line} does not exist in branch {branch}", CurrentBranch, CurrentLineNum);
         }
@@ -324,11 +323,11 @@ public class DialogueManager
     {
         while (true)
         {
-            if (!scene.TryGetValue(CurrentBranch, out var branch))
+            if (!scene.Branches.TryGetValue(CurrentBranch, out var branch))
             {
                 throw new DialogueException(DialogueError.InvalidScene, $"Branch {CurrentBranch} does not exist", CurrentBranch, CurrentLineNum);
             }
-            if (!branch.TryGetValue(CurrentLineNum, out var line))
+            if (!branch.Lines.TryGetValue(CurrentLineNum, out var line))
             {
                 // Console.WriteLine("End of Branch reached.");
                 currentLine = LastValidLine;
@@ -431,7 +430,7 @@ public class DialogueManager
         });
     }
 
-    public DialogueResult ValidateScene(Dictionary<int, Dictionary<int, DialogueLine>>? scene)
+    public DialogueResult ValidateScene(Scene? scene)
     {
 
         try
@@ -442,19 +441,19 @@ public class DialogueManager
                 throw new DialogueException(DialogueError.InvalidScene, "Scene data is empty");
             }
             
-            if (!scene.TryGetValue(0, out var firstBranch) || firstBranch == null || !firstBranch.ContainsKey(0))
+            if (!scene.Branches.TryGetValue(0, out var firstBranch) || firstBranch == null || !firstBranch.Lines.ContainsKey(0))
             {
                 throw new DialogueException(DialogueError.InvalidScene, "Scene must contain branch 0 line 0");
             }
 
-            foreach (var branch in scene)
+            foreach (var branch in scene.Branches)
             {
                 if (branch.Value == null)
                 {
                     throw new DialogueException(DialogueError.InvalidScene, $"Branch {branch.Key} is null", branch.Key);
                 }
 
-                foreach (var line in branch.Value)
+                foreach (var line in branch.Value.Lines)
                 {
                     if (line.Value == null)
                     {
@@ -472,7 +471,7 @@ public class DialogueManager
 
     public void UnloadScene()
     {
-        scene = new Dictionary<int, Dictionary<int, DialogueLine>>();
+        scene = new Scene();
         currentLine = new DialogueLine();
         LastValidLine = new DialogueLine();
         CurrentBranch = 0;
