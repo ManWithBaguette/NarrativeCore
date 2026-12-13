@@ -24,6 +24,10 @@ public class DialogueElement
         metaData = new Dictionary<string, string>(original.metaData);
     }
 
+    public void SetText(string text)
+    {
+        Text = text;
+    }
     public void AddCoreData(string key, string value)
     {
         coreData.Add(key, value);

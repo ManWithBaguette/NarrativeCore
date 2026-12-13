@@ -29,7 +29,10 @@ public enum CompileError
 }
 public class ScriptCompiler
 {
-    private Dictionary<int, Dictionary<int, DialogueLine>> scene = [];
+    private Scene scene = new();
+    private Branch branch = new();
+    private DialogueLine line = new();
+    private DialogueElement choice = new();
     private Queue<string> fileQueue = new();
     private List<string> compiledFiles = new();
 
@@ -41,7 +44,6 @@ public class ScriptCompiler
     private string lineFlag = "";
     private string lineParameter = "";
 
-    private Dictionary<int, DialogueLine> lines = new Dictionary<int, DialogueLine>();
     private MainState mainState;
     private BlockState blockState;
 
@@ -57,6 +59,11 @@ public class ScriptCompiler
         bool Success,
         string? ErrorMessage = null,
         CompileError? Error = CompileError.None
+    );
+
+    private record SwitchTarget (
+        int Branch,
+        int Line
     );
 
     public CompileResult Compile(string filepath, string outputPath)
@@ -76,10 +83,9 @@ public class ScriptCompiler
             {   
                 mainState = MainState.None;
                 blockState = BlockState.None;
-                lines = new Dictionary<int, DialogueLine>();
                 branchId ++;
+                branch = new();
                 lineId = -1;
-                scene[branchId] = lines;
             
                 foreach (var line in File.ReadLines(fileQueue.Dequeue()))
                 {
@@ -123,7 +129,7 @@ public class ScriptCompiler
                     }
                 }
             }
-            string json = JsonSerializer.Serialize(scene, JsonContext.Default.DictionaryInt32DictionaryInt32DialogueLine);
+            string json = JsonSerializer.Serialize(scene, JsonContext.Default.Scene);
             if (!outputPath.ToLower().EndsWith(".json"))
             {
                 outputPath += ".json";
@@ -145,26 +151,26 @@ public class ScriptCompiler
         }
     }
 
-    private void SetText(string line)
+    private void SetText(string text)
     {
-        if (line.StartsWith("$\""))
+        if (text.StartsWith("$\""))
         {
             if (!lineText.StartsWith("$\""))
             {
                 lineText = "$\"" + lineText;
             }
-            line = line[2..];
+            text = text[2..];
         }
 
-        lineText += (lineText.Length > 0 ? " " : "") + line;
+        lineText += (lineText.Length > 0 ? " " : "") + text;
 
         if (mainState == MainState.SettingText)
         {
-            scene[branchId][lineId].Text = lineText;
+            line.SetText(lineText);
         }
         else if (blockState == BlockState.SettingChoiceText)
         {
-            scene[branchId][lineId].Choices[choiceId].Text = lineText;
+            line.Choices[choiceId].SetText(lineText);
         }
 
     }
@@ -172,17 +178,20 @@ public class ScriptCompiler
     private void SetSpeaker()
     {
         lineId ++;
-        lines[lineId] = new DialogueLine {Speaker = lineFlag.Trim()};
+        line = new();
+        scene.Branches[branchId].AddLine(lineId, line);
+        line.SetSpeaker(lineFlag.Trim());
         lineText = lineParameter.Trim();
-        scene[branchId][lineId].Text = lineText;
+        line.SetText(lineText);
     }
 
     private void AddChoice()
     {
         choiceId ++;
-        scene[branchId][lineId].Choices[choiceId] = new DialogueElement();
+        choice = new();
+        line.AddChoice(choice);
         lineText = lineParameter.Trim();
-        scene[branchId][lineId].Choices[choiceId].Text = lineText;
+        choice.SetText(lineText);
     }
 
     private void SetData()
@@ -229,9 +238,9 @@ public class ScriptCompiler
                 switchTarget = $"{compiledFiles.IndexOf(lineParameter)}:0";
 
             if (blockState == BlockState.SettingMetadata)
-                scene[branchId][lineId].CoreData[lineFlag] = switchTarget;
+                line.AddCoreData(lineFlag, switchTarget);
             else if (blockState == BlockState.SettingChoiceData)
-                scene[branchId][lineId].Choices[choiceId].CoreData[lineFlag] = switchTarget;
+                choice.AddCoreData(lineFlag, switchTarget);
 
             return;
         }
@@ -240,25 +249,21 @@ public class ScriptCompiler
         {
             if (blockState == BlockState.SettingMetadata)
             {
-                scene[branchId][lineId].CoreData[lineFlag] = lineParameter.Trim();
-                // Console.WriteLine("LineData Set");
+                line.AddCoreData(lineFlag, lineParameter.Trim());
             }
             else if (blockState == BlockState.SettingChoiceData)
             {
-                scene[branchId][lineId].Choices[choiceId].CoreData[lineFlag] = lineParameter.Trim();
-                // Console.WriteLine("ChoiceData Set");
+                choice.AddCoreData(lineFlag, lineParameter.Trim());
             }
         } else
         {
             if (blockState == BlockState.SettingMetadata)
             {
-                scene[branchId][lineId].Metadata[lineFlag] = lineParameter.Trim();
-                // Console.WriteLine("LineData Set");
+                line.AddMetaData(lineFlag, lineParameter.Trim());
             }
             else if (blockState == BlockState.SettingChoiceData)
             {
-                scene[branchId][lineId].Choices[choiceId].Metadata[lineFlag] = lineParameter.Trim();
-                // Console.WriteLine("ChoiceData Set");
+                choice.AddMetaData(lineFlag, lineParameter.Trim());
             }
         }
         
@@ -367,7 +372,7 @@ public class ScriptCompiler
 
     private void Reset()
     {
-        scene = new Dictionary<int, Dictionary<int, DialogueLine>>();
+        scene = new();
         fileQueue = new Queue<string>();
         compiledFiles = new List<string>();
 
@@ -379,7 +384,7 @@ public class ScriptCompiler
         lineFlag = "";
         lineParameter = "";
 
-        lines = new Dictionary<int, DialogueLine>();
+        branch = new();
 
         mainState = MainState.None;
         blockState = BlockState.None;
