@@ -11,7 +11,7 @@ public class Branch
     public Branch() {}
 
     [JsonConstructor]
-    public Branch(IReadOnlyDictionary<int, DialogueLine> lines)
+    public Branch(IReadOnlyDictionary<int, DialogueLine>? lines)
     {
         this.lines = new Dictionary<int, DialogueLine>(lines);
     }

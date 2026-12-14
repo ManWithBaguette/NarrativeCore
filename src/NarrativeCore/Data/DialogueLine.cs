@@ -6,7 +6,6 @@ public class DialogueLine : DialogueElement
 {
     [JsonPropertyOrder(0)]
     public string Speaker { get; private set; } = "";
-
     private readonly Dictionary<int, DialogueElement> choices = new();
 
     [JsonPropertyOrder(100)]
@@ -15,10 +14,10 @@ public class DialogueLine : DialogueElement
     public DialogueLine() {}
 
     [JsonConstructor]
-    public DialogueLine(string speaker, Dictionary<int, DialogueElement> choices)
+    public DialogueLine(string? speaker, IReadOnlyDictionary<int, DialogueElement>? choices)
     {
-        Speaker = speaker;
-        this.choices = choices;
+        Speaker = speaker is not null ? speaker : "";
+        this.choices = new Dictionary<int, DialogueElement>(choices);
     }
 
     public DialogueLine(DialogueLine original) : base(original)

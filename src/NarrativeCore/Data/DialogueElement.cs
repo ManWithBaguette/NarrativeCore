@@ -17,6 +17,14 @@ public class DialogueElement
 
     public DialogueElement() {}
 
+    [JsonConstructor]
+    public DialogueElement(string? text, IReadOnlyDictionary<string, string>? coreData, IReadOnlyDictionary<string, string>? metaData)
+    {
+        Text = text is not null ? text : "";
+        this.coreData = new Dictionary<string, string>(coreData);
+        this.metaData = new Dictionary<string, string>(metaData);
+    }
+
     public DialogueElement(DialogueElement original)
     {
         Text = original.Text;

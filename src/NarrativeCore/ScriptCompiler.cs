@@ -85,6 +85,7 @@ public class ScriptCompiler
                 blockState = BlockState.None;
                 branchId ++;
                 branch = new();
+                scene.AddBranch(branchId, branch);
                 lineId = -1;
             
                 foreach (var line in File.ReadLines(fileQueue.Dequeue()))
@@ -113,7 +114,7 @@ public class ScriptCompiler
                                     SetData();
                                     break;
                                 case BlockState.SettingChoice:
-                                    choiceId = 0;
+                                    choiceId = -1;
                                     break;
                                 case BlockState.AddingChoice:
                                     AddChoice();
@@ -187,8 +188,8 @@ public class ScriptCompiler
 
     private void AddChoice()
     {
-        choiceId ++;
         choice = new();
+        choiceId ++;
         line.AddChoice(choice);
         lineText = lineParameter.Trim();
         choice.SetText(lineText);
@@ -378,7 +379,7 @@ public class ScriptCompiler
 
         branchId = -1;
         lineId = -1;
-        choiceId = 0;
+        choiceId = -1;
 
         lineText = "";
         lineFlag = "";

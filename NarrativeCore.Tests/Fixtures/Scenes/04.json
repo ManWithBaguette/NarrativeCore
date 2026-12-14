@@ -1,29 +1,33 @@
 {
-  "0": {
+  "Branches": {
     "0": {
-      "Speaker": "Guide",
-      "Text": "Select a response.",
-      "VNCoreData": {},
-      "Metadata": {},
-      "Choices": {
-        "1": {
-          "Text": "Ask about the missing key The guide looks toward the locked cabinet.",
-          "VNCoreData": {},
-          "Metadata": {}
+      "Lines": {
+        "0": {
+          "Speaker": "Guide",
+          "Text": "Select a response.",
+          "CoreData": {},
+          "MetaData": {},
+          "Choices": {
+            "0": {
+              "Text": "Ask about the missing key The guide looks toward the locked cabinet.",
+              "CoreData": {},
+              "MetaData": {}
+            },
+            "1": {
+              "Text": "Ask about the old library The guide pauses before answering.",
+              "CoreData": {},
+              "MetaData": {}
+            }
+          }
         },
-        "2": {
-          "Text": "Ask about the old library The guide pauses before answering.",
-          "VNCoreData": {},
-          "Metadata": {}
+        "1": {
+          "Speaker": "Narrator",
+          "Text": "The conversation continues.",
+          "CoreData": {},
+          "MetaData": {},
+          "Choices": {}
         }
       }
-    },
-    "1": {
-      "Speaker": "Narrator",
-      "Text": "The conversation continues.",
-      "VNCoreData": {},
-      "Metadata": {},
-      "Choices": {}
     }
   }
 }

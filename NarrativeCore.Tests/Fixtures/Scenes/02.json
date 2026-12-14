@@ -1,55 +1,59 @@
 {
-  "0": {
+  "Branches": {
     "0": {
-      "Speaker": "",
-      "Text": "",
-      "VNCoreData": {},
-      "Metadata": {
-        "has_key": "true"
-      },
-      "Choices": {}
-    },
-    "1": {
-      "Speaker": "Narrator",
-      "Text": "The old library is unusually quiet.",
-      "VNCoreData": {
-        "condition": "has_entered_library",
-        "precondition": "has_key",
-        "postcondition": "visited_library"
-      },
-      "Metadata": {
-        "mood": "mysterious",
-        "location": "old_library"
-      },
-      "Choices": {}
-    },
-    "2": {
-      "Speaker": "",
-      "Text": "",
-      "VNCoreData": {},
-      "Metadata": {
-        "has_key": "false"
-      },
-      "Choices": {}
-    },
-    "3": {
-      "Speaker": "Nelson",
-      "Text": "I found a note on the table.",
-      "VNCoreData": {},
-      "Metadata": {
-        "emotion": "curious",
-        "custom-flag": "example value"
-      },
-      "Choices": {}
-    },
-    "4": {
-      "Speaker": "Bobby",
-      "Text": "Check has_key",
-      "VNCoreData": {
-        "precondition": "has_key"
-      },
-      "Metadata": {},
-      "Choices": {}
+      "Lines": {
+        "0": {
+          "Speaker": "",
+          "Text": "",
+          "CoreData": {},
+          "MetaData": {
+            "has_key": "true"
+          },
+          "Choices": {}
+        },
+        "1": {
+          "Speaker": "Narrator",
+          "Text": "The old library is unusually quiet.",
+          "CoreData": {
+            "condition": "has_entered_library",
+            "precondition": "has_key",
+            "postcondition": "visited_library"
+          },
+          "MetaData": {
+            "mood": "mysterious",
+            "location": "old_library"
+          },
+          "Choices": {}
+        },
+        "2": {
+          "Speaker": "",
+          "Text": "",
+          "CoreData": {},
+          "MetaData": {
+            "has_key": "false"
+          },
+          "Choices": {}
+        },
+        "3": {
+          "Speaker": "Nelson",
+          "Text": "I found a note on the table.",
+          "CoreData": {},
+          "MetaData": {
+            "emotion": "curious",
+            "custom-flag": "example value"
+          },
+          "Choices": {}
+        },
+        "4": {
+          "Speaker": "Bobby",
+          "Text": "Check has_key",
+          "CoreData": {
+            "precondition": "has_key"
+          },
+          "MetaData": {},
+          "Choices": {}
+        }
+      }
     }
   }
 }

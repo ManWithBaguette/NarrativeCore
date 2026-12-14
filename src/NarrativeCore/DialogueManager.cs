@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using NarrativeCore.Scripting;
 using NarrativeCore.Data;
+using NarrativeCore.Serialization;
 
 namespace NarrativeCore;
 
@@ -139,7 +140,7 @@ public class DialogueManager
                 path += ".json";
             }
             string jsonContent = File.ReadAllText(path);
-            newScene = JsonSerializer.Deserialize<Scene>(jsonContent);
+            newScene = JsonSerializer.Deserialize(jsonContent, JsonContext.Default.Scene);
         }
         catch (FileNotFoundException ex)
         {

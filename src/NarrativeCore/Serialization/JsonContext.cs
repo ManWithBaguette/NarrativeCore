@@ -8,6 +8,8 @@ namespace NarrativeCore.Serialization;
 [JsonSerializable(typeof(SaveData))]
 [JsonSerializable(typeof(Scene))]
 [JsonSerializable(typeof(Branch))]
+[JsonSerializable(typeof(DialogueLine))]
+[JsonSerializable(typeof(DialogueElement))]
 public partial class JsonContext : JsonSerializerContext
 {
 }
