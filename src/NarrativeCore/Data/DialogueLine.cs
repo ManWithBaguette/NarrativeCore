@@ -14,10 +14,10 @@ public class DialogueLine : DialogueElement
     public DialogueLine() {}
 
     [JsonConstructor]
-    public DialogueLine(string? speaker, IReadOnlyDictionary<int, DialogueElement>? choices)
+    public DialogueLine(string? speaker, string? text, IReadOnlyDictionary<string, string>? coreData, IReadOnlyDictionary<string, string>? metaData, IReadOnlyDictionary<int, DialogueElement>? choices) : base(text, coreData, metaData)
     {
-        Speaker = speaker is not null ? speaker : "";
-        this.choices = new Dictionary<int, DialogueElement>(choices);
+        Speaker = speaker != null ? speaker : "";
+        this.choices = choices != null ? new Dictionary<int, DialogueElement>(choices) : new Dictionary<int, DialogueElement>();
     }
 
     public DialogueLine(DialogueLine original) : base(original)

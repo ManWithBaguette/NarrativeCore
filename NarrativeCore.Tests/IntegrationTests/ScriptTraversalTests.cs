@@ -23,11 +23,11 @@ public class ScriptTraversalTests
     }
 
     [Theory]
+    [InlineData("03", 0)]
     [InlineData("03", 1)]
     [InlineData("03", 2)]
-    [InlineData("03", 3)]
+    [InlineData("04", 0)]
     [InlineData("04", 1)]
-    [InlineData("04", 2)]
     public void ExecuteScene_EachChoiceCanBeSelectedAndReachEnd(
         string sceneName, int choiceNumber)
     {

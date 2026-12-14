@@ -95,7 +95,7 @@ public class DialogueManagerTests
         DialogueManager manager = new();
         Assert.True(manager.LoadSceneFromFile(GetScenePath("01")).Success);
 
-        DialogueManager.DialogueResult result = manager.SelectChoice(1);
+        DialogueManager.DialogueResult result = manager.SelectChoice(0);
 
         Assert.False(result.Success);
         Assert.Equal(DialogueError.IllegalState, result.Error);
@@ -109,7 +109,7 @@ public class DialogueManagerTests
         Assert.Equal(State.Choice, manager.DialogueState);
         Assert.Equal(3, manager.Choices.Count);
 
-        DialogueManager.DialogueResult selection = manager.SelectChoice(1);
+        DialogueManager.DialogueResult selection = manager.SelectChoice(0);
         Assert.True(selection.Success, selection.ErrorMessage);
         Assert.NotNull(manager.CurrentChoice);
         Assert.Equal("Enter the forest", manager.CurrentChoice.Text);

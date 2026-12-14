@@ -13,7 +13,7 @@ public class DialogueElement
     [JsonPropertyOrder(98)]
     public IReadOnlyDictionary<string, string> CoreData => coreData;
     [JsonPropertyOrder(99)]
-    public Dictionary<string, string> MetaData => metaData;
+    public IReadOnlyDictionary<string, string> MetaData => metaData;
 
     public DialogueElement() {}
 

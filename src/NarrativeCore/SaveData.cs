@@ -7,21 +7,13 @@ public class SaveData
 {
     public Dictionary<string, string> Data { get; set; } = new();
 
-    public void Update(Dictionary<string, string> newValues)
+    public void Update(IReadOnlyDictionary<string, string> newValues)
     {
         foreach (var item in newValues)
         {
             Update(item.Key, item.Value);
         }
-        // Console.WriteLine("Data updated");
-        if (Data.ContainsKey("anger"))
-        {
-            // Console.WriteLine($"New anger value: {Data["anger"]}");
-        }
-        if (Data.ContainsKey("x"))
-        {
-            // Console.WriteLine($"New x value: {Data["x"]}");
-        }
+
     }
 
     public void Update(string key, string value)
