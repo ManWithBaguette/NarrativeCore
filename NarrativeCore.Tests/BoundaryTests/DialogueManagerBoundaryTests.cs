@@ -18,10 +18,7 @@ public class DialogueManagerBoundaryTests
     public void ValidateScene_MissingInitialBranch_ReturnsInvalidScene()
     {
         DialogueManager manager = new();
-        Scene scene = new()
-        {
-            [1] = new Branch { [0] = new DialogueLine() }
-        };
+        Scene scene = new(new Dictionary<int, Branch>{{ 1, new Branch()}});
 
         DialogueManager.DialogueResult result = manager.ValidateScene(scene);
         Assert.False(result.Success);
@@ -32,10 +29,10 @@ public class DialogueManagerBoundaryTests
     public void ValidateScene_MissingInitialLine_ReturnsInvalidScene()
     {
         DialogueManager manager = new();
-        Scene scene = new()
+        Scene scene = new(new Dictionary<int, Branch>
         {
-            [0] = new Dictionary<int, DialogueLine>()
-        };
+            { 0, new Branch() }
+        });
 
         DialogueManager.DialogueResult result = manager.ValidateScene(scene);
         Assert.False(result.Success);
@@ -46,11 +43,11 @@ public class DialogueManagerBoundaryTests
     public void ValidateScene_NullBranch_ReturnsInvalidScene()
     {
         DialogueManager manager = new();
-        Dictionary<int, Dictionary<int, DialogueLine>> scene = new()
+        Scene scene = new(new Dictionary<int, Branch>
         {
-            [0] = new Dictionary<int, DialogueLine> { [0] = new DialogueLine() },
-            [1] = null!
-        };
+            { 0, new Branch() },
+            { 1, null! }
+        });
 
         DialogueManager.DialogueResult result = manager.ValidateScene(scene);
         Assert.False(result.Success);
@@ -62,14 +59,17 @@ public class DialogueManagerBoundaryTests
     public void ValidateScene_NullLine_ReturnsInvalidScene()
     {
         DialogueManager manager = new();
-        Dictionary<int, Dictionary<int, DialogueLine>> scene = new()
+        Scene scene = new(new Dictionary<int, Branch>
         {
-            [0] = new Dictionary<int, DialogueLine>
             {
-                [0] = new DialogueLine(),
-                [1] = null!
+                0,
+                new Branch(new Dictionary<int, DialogueLine>
+                {
+                    { 0, new DialogueLine() },
+                    { 1, null! }
+                })
             }
-        };
+        });
 
         DialogueManager.DialogueResult result = manager.ValidateScene(scene);
         Assert.False(result.Success);
