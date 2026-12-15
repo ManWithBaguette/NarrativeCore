@@ -18,6 +18,8 @@ public class Scene
 
     public OperationResult SetBranch(int id, Branch branch)
     {
+        if (branch == null)
+            return OperationResult.Failure("Failure: Attempt to set branch to null", OperationErrorCode.InvalidBranch);
         branches[id] = branch;
         return OperationResult.Succeed();
     }

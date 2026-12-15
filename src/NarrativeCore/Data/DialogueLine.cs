@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using NarrativeCore.Results;
 
 namespace NarrativeCore.Scripting;
 
@@ -22,18 +23,24 @@ public class DialogueLine : DialogueElement
 
     public DialogueLine(DialogueLine original) : base(original)
     {
+        if (original == null)
+            throw new ArgumentNullException("Exception: Attempt to copy null line");
         Speaker = original.Speaker;
         choices = original.Choices.ToDictionary(choice => choice.Key, choice => new DialogueElement(choice.Value));
     }
 
-    public void SetSpeaker(string name)
+    public OperationResult SetSpeaker(string? name)
     {
-        Speaker = name;
+        Speaker = name != null ? name : string.Empty;
+        return OperationResult.Succeed();
     }
 
-    public void AddChoice(DialogueElement choice)
+    public OperationResult AddChoice(DialogueElement choice)
     {
+        if (choice == null)
+            return OperationResult.Failure("Failure: Attempt to add null choice to line", OperationErrorCode.InvalidChoice);
         choices.Add(choices.Count, choice);
+        return OperationResult.Succeed();
     }
 
 }
