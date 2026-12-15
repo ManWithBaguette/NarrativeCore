@@ -7,6 +7,7 @@ public class Scene
 {
     private readonly Dictionary<int, Branch> branches = new();
     public IReadOnlyDictionary<int, Branch> Branches => branches;
+    private int lineCount = 0;
 
     public Scene() {}
 
@@ -20,16 +21,23 @@ public class Scene
     {
         if (branch == null)
             return OperationResult.Failure("Failure: Attempt to set branch to null", OperationErrorCode.InvalidBranch);
+        if (!branches.ContainsKey(id))
+            return OperationResult.Failure("Failure: Attempt to set nonexistent branch", OperationErrorCode.InvalidBranch);
         branches[id] = branch;
         return OperationResult.Succeed();
     }
-    public OperationResult AddBranch(int id, Branch branch)
+    public OperationResult AddBranch(Branch branch)
     {
-        branches.Add(id, branch);
+        if (branch == null)
+            return OperationResult.Failure("Failure: Attempt to add null branch to scene", OperationErrorCode.InvalidBranch);
+        branches.Add(lineCount, branch);
+        lineCount ++;
         return OperationResult.Succeed();
     }
     public OperationResult RemoveBranch(int id)
     {
+        if (!branches.ContainsKey(id))
+            return OperationResult.Failure("Failure: Attempt to remove nonexistent branch from scene", OperationErrorCode.InvalidBranch);
         branches.Remove(id);
         return OperationResult.Succeed();
     }

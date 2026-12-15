@@ -85,7 +85,7 @@ public class ScriptCompiler
                 blockState = BlockState.None;
                 branchId ++;
                 branch = new();
-                scene.AddBranch(branchId, branch);
+                scene.AddBranch(branch);
                 lineId = -1;
             
                 foreach (var line in File.ReadLines(fileQueue.Dequeue()))
@@ -180,7 +180,7 @@ public class ScriptCompiler
     {
         lineId ++;
         line = new();
-        scene.Branches[branchId].AddLine(lineId, line);
+        scene.Branches[branchId].AddLine(line);
         line.SetSpeaker(lineFlag.Trim());
         lineText = lineParameter.Trim();
         line.SetText(lineText);
