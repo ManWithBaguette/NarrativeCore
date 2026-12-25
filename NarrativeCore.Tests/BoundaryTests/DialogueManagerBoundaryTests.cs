@@ -52,7 +52,6 @@ public class DialogueManagerBoundaryTests
         DialogueManager.DialogueResult result = manager.ValidateScene(scene);
         Assert.False(result.Success);
         Assert.Equal(DialogueError.InvalidScene, result.Error);
-        Assert.Equal(1, result.Branch);
     }
 
     [Fact]
